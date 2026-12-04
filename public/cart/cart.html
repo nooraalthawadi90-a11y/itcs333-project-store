@@ -1,1 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>My Cart</title>
+    <style>
+        body {  padding: 20px; }
+        .card { border: 1px solid gray;
+             border-radius: 6px; 
+             padding: 12px;
+              margin-bottom: 10px; }
+        .error-banner { background-color: gray;
+             color: #b71c1c; 
+             padding: 10px; display: none; }
+    </style>
+</head>
+<body>
+    <h1>My Cart</h1>
+    <a href="/cart.html">Home</a>
 
+    <div class="error-banner"></div>
+
+    <div id="cart-list"></div>
+    <h2 id="cart-total"></h2>
+
+    <script src="/app.js"></script>
+    <script src="cart.js"></script>
+</body>
+</html>
