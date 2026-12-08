@@ -2,7 +2,7 @@
 
 ## Members & module allocation
 | 202402731 | Noora Althawadi | m1_auth |
-| 20XXXXXX |  | m2_catalog |
+| 202409273 | Wala Mansoor | m2_catalog |
 | 20XXXXXX |  | m3_cart |
 | 20XXXXXX |  | m4_orders |
 | 202307243 | Zainab Ali Abd Ali   | m5_admin |
@@ -13,4 +13,6 @@
 | 02/12/2026 | Noora Althawadi | m1_auth->index.html + index.html |
 | 03/12/2026 | Noora Althawadi | m1_auth auth.js |
 | 8/12/2026 | Zainab Ali Abd Ali  |m5  |
-
+| 27/11/2026 | Wala Mansoor | m2_catalog: Backend (handler.php). |
+| 27/11/2026 | Wala Mansoor | m2_catalog: Frontend (index.html, catalog.js, style.css). |
+| 27/11/2026 | Wala Mansoor | Product listing, search, category filtering, product details and testing. PR #2. |
