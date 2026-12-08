@@ -1,1 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin - Products</title>
+  <style>
+    body { font-family: sans-serif; max-width: 800px; margin: 1rem auto; padding: 0 1rem; }
+    #error-banner { display: none; background: #fdd; border: 1px solid #c00; padding: .5rem; margin-bottom: 1rem; }
+    #msg { color: #b00; min-height: 1.2em; }
+    form { display: grid; gap: .5rem; margin-bottom: 1.5rem; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border: 1px solid #ccc; padding: .4rem; text-align: left; }
+  </style>
+</head>
+<body>
+  <div id="error-banner"></div>
+  <p><a href="/admin/sales.html">Sales report</a></p>
+  <h1>Manage Products</h1>
+  <p id="msg"></p>
 
+  <div id="admin-area" style="display:none">
+    <form id="product-form">
+      <input type="hidden" id="f-id">
+      <input id="f-name" placeholder="Name">
+      <input id="f-category" type="number" placeholder="Category id">
+      <input id="f-price" type="number" step="0.01" placeholder="Price">
+      <input id="f-stock" type="number" placeholder="Stock">
+      <div>
+        <button type="submit" id="f-save">Add product</button>
+        <button type="button" id="f-cancel" style="display:none">Cancel edit</button>
+      </div>
+    </form>
+
+    <table>
+      <thead><tr><th>ID</th><th>Name</th><th>Cat</th><th>Price</th><th>Stock</th><th></th></tr></thead>
+      <tbody id="admin-products"></tbody>
+    </table>
+  </div>
+
+  <script src="/app.js"></script>
+  <script>
+    let products = [];
+    const msg = document.getElementById('msg');
+
+    function setMsg(t) { msg.textContent = t || ''; }
+
+    async function requireAdmin() {
+      const res = await apiFetch('/api/auth/me');
+      if (!res) return false;
+      if (!res.ok) { setMsg('Please log in as an admin.'); return false; }
+      const u = await res.json();
+      if (Number(u.is_admin) !== 1) { setMsg('Admin access only.'); return false; }
+      return true;
+    }
+
+    async function loadList() {
+      const res = await apiFetch('/api/catalog/products');
+      if (!res) return;
+      const body = await res.json();
+      products = body.data || [];
+      document.getElementById('admin-products').innerHTML = products.map(p =>
+        `<tr>
+           <td>${p.id}</td><td>${escapeHtml(p.name)}</td><td>${p.category_id}</td>
+           <td>${Number(p.price).toFixed(2)}</td><td>${p.stock}</td>
+           <td>
+             <button data-act="edit" data-id="${p.id}">Edit</button>
+             <button data-act="del" data-id="${p.id}">Delete</button>
+           </td>
+         </tr>`).join('');
+    }
+
+    function resetForm() {
+      document.getElementById('product-form').reset();
+      document.getElementById('f-id').value = '';
+      document.getElementById('f-save').textContent = 'Add product';
+      document.getElementById('f-cancel').style.display = 'none';
+    }
+
+    function errorText(body) {
+      if (body && body.fields) {
+        return Object.entries(body.fields).map(([k, v]) => k + ': ' + v).join(', ');
+      }
+      return (body && body.error) || 'Request failed';
+    }
+
+    document.getElementById('product-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      setMsg('');
+      const id = document.getElementById('f-id').value;
+      const payload = {
+        category_id: parseInt(document.getElementById('f-category').value, 10),
+        name: document.getElementById('f-name').value,
+        price: parseFloat(document.getElementById('f-price').value),
+        stock: parseInt(document.getElementById('f-stock').value || '0', 10),
+      };
+      const res = await apiFetch(id ? '/api/admin/products/' + id : '/api/admin/products', {
+        method: id ? 'PUT' : 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      if (!res) return;
+      const body = await res.json();
+      if (!res.ok) { setMsg(errorText(body)); return; }
+      resetForm();
+      loadList();
+    });
+
+    document.getElementById('f-cancel').addEventListener('click', resetForm);
+
+    document.getElementById('admin-products').addEventListener('click', async (e) => {
+      const btn = e.target.closest('button');
+      if (!btn) return;
+      const id = Number(btn.dataset.id);
+      if (btn.dataset.act === 'edit') {
+        const p = products.find(x => x.id === id);
+        if (!p) return;
+        document.getElementById('f-id').value = p.id;
+        document.getElementById('f-name').value = p.name;
+        document.getElementById('f-category').value = p.category_id;
+        document.getElementById('f-price').value = p.price;
+        document.getElementById('f-stock').value = p.stock;
+        document.getElementById('f-save').textContent = 'Save changes';
+        document.getElementById('f-cancel').style.display = 'inline';
+      } else if (btn.dataset.act === 'del') {
+        if (!confirm('Delete this product?')) return;
+        const res = await apiFetch('/api/admin/products/' + id, { method: 'DELETE' });
+        if (!res) return;
+        const body = await res.json();
+        if (!res.ok) { setMsg(errorText(body)); return; }
+        loadList();
+      }
+    });
+
+    (async () => {
+      if (await requireAdmin()) {
+        document.getElementById('admin-area').style.display = 'block';
+        loadList();
+      }
+    })();
+  </script>
+</body>
+</html>
