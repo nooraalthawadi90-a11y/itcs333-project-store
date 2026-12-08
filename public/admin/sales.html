@@ -1,1 +1,53 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin - Sales Report</title>
+  <style>
+    body { font-family: sans-serif; max-width: 800px; margin: 1rem auto; padding: 0 1rem; }
+    #error-banner { display: none; background: #fdd; border: 1px solid #c00; padding: .5rem; margin-bottom: 1rem; }
+    #msg { color: #b00; min-height: 1.2em; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border: 1px solid #ccc; padding: .4rem; text-align: left; }
+  </style>
+</head>
+<body>
+  <div id="error-banner"></div>
+  <p><a href="/admin/products.html">Manage products</a></p>
+  <h1>Sales Report</h1>
+  <p id="msg"></p>
+
+  <div id="report-area" style="display:none">
+    <h2>Revenue: $<span id="revenue">0.00</span></h2>
+    <table>
+      <thead><tr><th>Order</th><th>User</th><th>Total</th><th>Date</th></tr></thead>
+      <tbody id="sales-rows"></tbody>
+    </table>
+  </div>
+
+  <script src="/app.js"></script>
+  <script>
+    const msg = document.getElementById('msg');
+
+    async function loadReport() {
+      const res = await apiFetch('/api/admin/reports/sales');
+      if (!res) return;
+      if (res.status === 401) { msg.textContent = 'Please log in as an admin.'; return; }
+      if (res.status === 403) { msg.textContent = 'Admin access only.'; return; }
+      if (!res.ok) { msg.textContent = 'Could not load the report.'; return; }
+      const body = await res.json();
+      document.getElementById('revenue').textContent = Number(body.revenue).toFixed(2);
+      document.getElementById('sales-rows').innerHTML = (body.data || []).map(r =>
+        `<tr>
+           <td>${r.order_id}</td><td>${r.user_id}</td>
+           <td>${Number(r.total).toFixed(2)}</td><td>${escapeHtml(r.created_at)}</td>
+         </tr>`).join('');
+      document.getElementById('report-area').style.display = 'block';
+    }
+
+    loadReport();
+  </script>
+</body>
+</html>
