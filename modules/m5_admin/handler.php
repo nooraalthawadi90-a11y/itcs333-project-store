@@ -98,7 +98,6 @@ switch (true) {
                 'stock'       => isset($b['stock']) ? (int) $b['stock'] : 0,
             ]);
         } catch (PDOException $e) {
-            // category_id does not exist (foreign key)
             send_error(422, 'VALIDATION', ['fields' => ['category_id' => 'invalid']]);
         }
         m5_log($pdo, $adminId, 'product_create', $id);
@@ -139,7 +138,6 @@ switch (true) {
             $stmt = $pdo->prepare('DELETE FROM products WHERE id = ?');
             $stmt->execute([$id]);
         } catch (PDOException $e) {
-            // product is referenced by cart_items / order_items
             send_error(409, 'IN_USE');
         }
         if ($stmt->rowCount() === 0) {
