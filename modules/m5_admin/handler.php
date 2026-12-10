@@ -34,7 +34,7 @@ function m5_require_admin(PDO $pdo): int
         send_error(403, 'FORBIDDEN');
     }
     return $uid;
-}
+} 
 
 function m5_product_row(array $r): array
 {
