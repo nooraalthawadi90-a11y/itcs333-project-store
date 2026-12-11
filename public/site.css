@@ -1,0 +1,93 @@
+/* ===== Campus Marketplace: shared styles (light pink) ===== */
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background: #fff5f8;
+  color: #333;
+}
+
+header {
+  background: #fde4ec;
+  padding: 16px 24px;
+  border-bottom: 2px solid #f4a6c0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+main { padding: 24px; }
+
+h1, h2 { color: #d6336c; }
+a { color: #d6336c; }
+
+/* page layouts (class on <body>) */
+body.page-auth main { max-width: 800px; margin: 0 auto; }
+body.page-admin { max-width: 800px; margin: 1rem auto; padding: 0 1rem; }
+body.page-cart { padding: 20px; }
+
+/* banners */
+.error-banner, #error-banner {
+  background: #ffe0e6;
+  color: #b71c1c;
+  border: 1px solid #f5b5c3;
+  padding: 10px 14px;
+  border-radius: 6px;
+  margin: 12px 0;
+  display: none;
+}
+.success-banner {
+  background: #e8f5e9;
+  color: #1b5e20;
+  border: 1px solid #c8e6c9;
+  padding: 10px 14px;
+  border-radius: 6px;
+  margin: 12px 0;
+  display: none;
+}
+#msg { color: #b71c1c; min-height: 1.2em; }
+
+/* cards and grids */
+.products { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 16px; }
+
+.card, #product-details, #search-form {
+  background: white;
+  border: 1px solid #f4c2d3;
+  border-radius: 8px;
+  padding: 16px;
+}
+.card { margin-bottom: 10px; }
+.products .card { margin-bottom: 0; }
+#search-form { margin-bottom: 20px; }
+
+/* buttons */
+button, .nav-btn {
+  background: #f06292;
+  color: white;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  text-decoration: none;
+}
+button:hover, .nav-btn:hover { background: #d6336c; }
+.nav-btn.logout { background: #999; margin-left: 10px; }
+.card button { margin-right: 8px; margin-bottom: 8px; }
+
+/* forms */
+label { display: block; margin-bottom: 4px; font-weight: bold; }
+.form-group { margin-bottom: 12px; }
+.form-group input { width: 100%; box-sizing: border-box; }
+input, select {
+  padding: 8px;
+  border: 1px solid #f4c2d3;
+  border-radius: 6px;
+  margin: 3px;
+}
+#product-form { display: grid; gap: .5rem; margin-bottom: 1.5rem; }
+
+/* tables (admin) */
+table { border-collapse: collapse; width: 100%; background: white; }
+th, td { border: 1px solid #f4c2d3; padding: .4rem; text-align: left; }
+th { background: #fde4ec; }
