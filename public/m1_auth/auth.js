@@ -31,7 +31,7 @@ document.getElementById('login-form').addEventListener('submit', async (e) => {
 
     const data = await res.json();
     if (res.ok) {
-        window.location.href = '../index.html';
+        window.location.href = '/catalog/index.html';
     } else {
         showBanner(data.error === 'INVALID_CREDENTIALS'
             ? 'Invalid username or password.'
