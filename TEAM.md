@@ -3,7 +3,7 @@
 ## Members & module allocation
 | 202402731 | Noora Althawadi | m1_auth |
 | 202409273 | Wala Mansoor | m2_catalog |
-| 20XXXXXX |  | m3_cart |
+| 202404782 | Zainab Ahmed Hussain | m3_cart |
 | 20XXXXXX |  | m4_orders |
 | 202307243 | Zainab Ali Abd Ali   | m5_admin |
 
