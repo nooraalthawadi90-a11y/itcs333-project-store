@@ -4,14 +4,18 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Product Catalog</title>
-    <link rel="stylesheet" href="style.css">
-</head>
+    <link rel="stylesheet" href="/site.css"></head>
 <body>
 
     <header>
         <h1>Campus Marketplace</h1>
         <nav>
-            <a href="../index.html">Home</a>
+              <a href="/cart/cart.html">Cart</a>
+                 <span id="user-info" style="display:none">
+                Hello, <strong id="username"></strong>
+                <a id="admin-link" href="/admin/products.html" style="display:none">Admin</a>
+                <button type="button" id="logout-btn">Logout</button>
+            </span>
         </nav>
     </header>
 
